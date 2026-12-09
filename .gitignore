@@ -28,3 +28,8 @@ obj/
 # OS generated files
 .DS_Store
 Thumbs.db
+# Local databases (may hold real user data)
+*.db
+*.db-shm
+*.db-wal
+*.sqlite
