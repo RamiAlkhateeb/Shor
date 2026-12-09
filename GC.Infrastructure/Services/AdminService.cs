@@ -32,6 +32,7 @@ namespace GlobalConnect.Infrastructure.Services
                     PhotoUrl = u.PhotoUrl,
                     Bio = u.Bio,
                     Email = u.Email,
+                    PaymentInstructions = u.PaymentInstructions,
                 })
                 .ToListAsync();
         }

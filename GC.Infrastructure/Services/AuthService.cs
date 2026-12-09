@@ -30,13 +30,15 @@ namespace Infrastructure.Services
                 Email = dto.Email,
                 Name = dto.Name,
                 PasswordHash = BCrypt.Net.BCrypt.HashPassword(dto.Password),
-                Role = "Provider",
-                IsActive = false // Explicitly inactive
+                Role = dto.IsProvider ? UserRoles.Provider : UserRoles.Patient,
+                IsActive = !dto.IsProvider
             };
 
             _context.Users.Add(user);
             await _context.SaveChangesAsync();
-            return "Registration successful. Please wait for Admin approval.";
+            return dto.IsProvider
+                ? "Registration successful. Please wait for Admin approval."
+                : "Registration successful. You can now sign in.";
         }
 
         public async Task<AuthResponseDto> LoginAsync(LoginRequest dto)

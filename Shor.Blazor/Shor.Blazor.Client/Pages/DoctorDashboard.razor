@@ -1,0 +1,28 @@
+@page "/doctor"
+@rendermode InteractiveWebAssembly
+@inject GlobalConnectApi Api
+@inject AuthState Auth
+@inject NavigationManager Navigation
+
+<section class="container py-5"><p class="gc-eyebrow">DOCTOR PORTAL</p><h1>Manage your practice</h1>
+@if (!authorized) { <div class="alert alert-info">Please <a href="login">sign in as a doctor</a>.</div> }
+else { @if (!string.IsNullOrEmpty(error)) { <div class="alert alert-danger">@error</div> }
+<div class="row g-4 mt-1"><div class="col-lg-5"><div class="gc-panel"><h2 class="h4">Payment instructions</h2><p class="text-muted small">Shown to patients after they reserve an appointment.</p><textarea class="form-control" rows="4" @bind="paymentInstructions" placeholder="Bank transfer, mobile wallet, or payment-link instructions"></textarea><button class="btn btn-primary mt-3" @onclick="SavePaymentInstructions">Save instructions</button></div>
+<div class="gc-panel mt-4"><h2 class="h4">Google Calendar</h2><p class="text-muted">@(calendarConnected ? "Connected — confirmed consultations will get a Google Meet link." : "Connect your Google Calendar before confirming payments.")</p><button class="btn btn-outline-primary" @onclick="ConnectCalendar">@(calendarConnected ? "Reconnect calendar" : "Connect Google Calendar")</button></div>
+<div class="gc-panel mt-4"><h2 class="h4">Publish availability</h2><div class="mb-2"><label>Start (local time)</label><input class="form-control" type="datetime-local" @bind="startLocal" /></div><div class="mb-2"><label>End (local time)</label><input class="form-control" type="datetime-local" @bind="endLocal" /></div><button class="btn btn-primary" @onclick="AddAvailability">Add slot</button><div class="mt-3">@foreach (var slot in slots) { <div class="d-flex justify-content-between border-top py-2"><span>@slot.StartUtc.ToLocalTime().ToString("MMM d · HH:mm")</span><button class="btn btn-sm btn-link text-danger" @onclick="() => DeleteSlot(slot.Id)">Remove</button></div> }</div></div></div>
+<div class="col-lg-7"><div class="gc-panel"><h2 class="h4">Appointment requests</h2>@if (!appointments.Any()) { <p class="text-muted">No appointments yet.</p> }@foreach (var item in appointments) { <article class="gc-appointment"><div><strong>@item.PatientName</strong><div class="text-muted">@item.StartUtc.ToLocalTime().ToString("dddd, MMM d · HH:mm")</div></div><div><span class="badge text-bg-secondary">@item.Status</span>@if (item.Status == AppointmentStatus.PaymentSubmitted) { <button class="btn btn-sm btn-success ms-2" @onclick="() => Decide(item, true)">Confirm payment</button><button class="btn btn-sm btn-outline-danger ms-2" @onclick="() => Decide(item, false)">Reject</button> }@if (item.Status == AppointmentStatus.CalendarPending) { <button class="btn btn-sm btn-warning ms-2" @onclick="() => Retry(item)">Retry Meet link</button> }@if (item.Status is not AppointmentStatus.Confirmed and not AppointmentStatus.PaymentRejected and not AppointmentStatus.Cancelled) { <button class="btn btn-sm btn-outline-danger ms-2" @onclick="() => Cancel(item)">Cancel</button> }</div></article> }</div></div></div> }
+</section>
+
+@code {
+    private bool authorized; private bool calendarConnected; private string paymentInstructions = string.Empty; private string? error; private List<AvailabilitySlotDto> slots = new(); private List<AppointmentSummaryDto> appointments = new();
+    private DateTime startLocal = DateTime.Now.AddDays(1); private DateTime endLocal = DateTime.Now.AddDays(1).AddMinutes(30);
+    protected override async Task OnInitializedAsync() { await Auth.InitializeAsync(); authorized = Auth.IsProvider; if (authorized) await Load(); }
+    private async Task Load() { try { var profile = await Api.GetMyProviderAsync(); paymentInstructions = profile?.PaymentInstructions ?? string.Empty; slots = await Api.GetMyAvailabilityAsync(); appointments = await Api.GetDoctorAppointmentsAsync(); calendarConnected = (await Api.GetCalendarStatusAsync()).IsConnected; } catch (Exception ex) { error = ex.Message; } }
+    private async Task SavePaymentInstructions() { try { await Api.UpdatePaymentInstructionsAsync(paymentInstructions); } catch (Exception ex) { error = ex.Message; } }
+    private async Task ConnectCalendar() { try { Navigation.NavigateTo(await Api.GetCalendarAuthorizationUrlAsync(), forceLoad: true); } catch (Exception ex) { error = ex.Message; } }
+    private async Task AddAvailability() { try { await Api.CreateAvailabilityAsync(startLocal.ToUniversalTime(), endLocal.ToUniversalTime()); await Load(); } catch (Exception ex) { error = ex.Message; } }
+    private async Task DeleteSlot(int id) { try { await Api.DeleteAvailabilityAsync(id); await Load(); } catch (Exception ex) { error = ex.Message; } }
+    private async Task Decide(AppointmentSummaryDto item, bool accepted) { try { await Api.DecideAsync(item.Id, accepted); await Load(); } catch (Exception ex) { error = ex.Message; await Load(); } }
+    private async Task Retry(AppointmentSummaryDto item) { try { await Api.RetryCalendarAsync(item.Id); await Load(); } catch (Exception ex) { error = ex.Message; } }
+    private async Task Cancel(AppointmentSummaryDto item) { try { await Api.CancelAsync(item.Id); await Load(); } catch (Exception ex) { error = ex.Message; } }
+}

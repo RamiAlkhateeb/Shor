@@ -18,7 +18,7 @@ namespace GlobalConnect.Infrastructure.Services
 
 
 
-        public async Task<ProviderDetailDto> GetProviderByIdAsync(int id)
+        public async Task<ProviderDetailDto?> GetProviderByIdAsync(int id)
         {
             // 1. Query the database efficiently
             var providerEntity = await _context.Users
@@ -36,6 +36,7 @@ namespace GlobalConnect.Infrastructure.Services
                 Nationality = providerEntity.Nationality,
                 Bio = providerEntity.Bio,
                 GoogleBookingUrl = !string.IsNullOrEmpty(providerEntity.GoogleBookingUrl) ? providerEntity.GoogleBookingUrl : "",
+                PaymentInstructions = providerEntity.PaymentInstructions,
                 
             };
         }
@@ -60,6 +61,7 @@ namespace GlobalConnect.Infrastructure.Services
             user.Bio = !String.IsNullOrEmpty(dto.Bio) ? dto.Bio : "";
             user.Nationality = dto.Nationality;
             user.GoogleBookingUrl = dto.GoogleBookingUrl;
+            user.PaymentInstructions = dto.PaymentInstructions;
             // 3. Update Languages (Wipe and Replace Strategy)
             // Remove existing
 
@@ -93,8 +95,17 @@ namespace GlobalConnect.Infrastructure.Services
                     Bio = p.Bio,
                     PhotoUrl = p.PhotoUrl,
                     GoogleBookingUrl = !string.IsNullOrEmpty(p.GoogleBookingUrl) ? p.GoogleBookingUrl : "",
+                    PaymentInstructions = p.PaymentInstructions,
                 })
                 .ToListAsync();
+        }
+
+        public async Task UpdatePaymentInstructionsAsync(int providerId, string paymentInstructions)
+        {
+            var provider = await _context.Users.SingleOrDefaultAsync(u => u.Id == providerId && u.Role == UserRoles.Provider)
+                ?? throw new KeyNotFoundException("Provider profile not found.");
+            provider.PaymentInstructions = paymentInstructions.Trim();
+            await _context.SaveChangesAsync();
         }
 
     }

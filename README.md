@@ -26,6 +26,17 @@ Integration: Telegram Bot API
 
 ## Installation
 
+Before running the API, set secrets outside source control:
+
+```console
+dotnet user-secrets set "Jwt:Key" "replace-with-a-random-key-of-at-least-32-characters" --project GC.API/API.csproj
+dotnet user-secrets set "GoogleCalendar:ClientId" "..." --project GC.API/API.csproj
+dotnet user-secrets set "GoogleCalendar:ClientSecret" "..." --project GC.API/API.csproj
+dotnet user-secrets set "Telegram:BotToken" "..." --project GC.API/API.csproj
+```
+
+The Google OAuth redirect URL is `https://localhost:7143/api/calendar/callback` in development.
+
 ```console
 dotnet resotre
 

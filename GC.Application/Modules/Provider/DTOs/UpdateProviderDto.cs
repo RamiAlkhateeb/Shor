@@ -9,5 +9,6 @@
         public string Nationality { get; set; } = string.Empty;
         public decimal HourlyRateUSD { get; set; }
         public List<int> LanguageIds { get; set; } = new();
+        public string PaymentInstructions { get; set; } = string.Empty;
     }
 }

@@ -1,0 +1,9 @@
+@page "/login"
+@rendermode InteractiveWebAssembly
+@inject GlobalConnectApi Api
+@inject AuthState Auth
+@inject NavigationManager Navigation
+
+<section class="gc-auth"><div class="gc-auth-card"><p class="gc-eyebrow">WELCOME BACK</p><h1>Sign in</h1><EditForm Model="model" OnValidSubmit="SignIn"><DataAnnotationsValidator /><div class="mb-3"><label>Email</label><InputText class="form-control" @bind-Value="model.Email" /></div><div class="mb-3"><label>Password</label><InputText class="form-control" type="password" @bind-Value="model.Password" /></div><button class="btn btn-primary w-100">Sign in</button></EditForm>@if (!string.IsNullOrEmpty(error)) { <div class="alert alert-danger mt-3">@error</div> }<p class="mt-3 mb-0">New here? <a href="register">Create an account</a>.</p></div></section>
+
+@code { private LoginRequestDto model = new(); private string? error; private async Task SignIn() { try { var response = await Api.LoginAsync(model); await Auth.SignInAsync(response); Navigation.NavigateTo(response.Role == "Provider" ? "doctor" : response.Role == "Admin" ? "admin" : "appointments"); } catch (Exception ex) { error = ex.Message; } } }

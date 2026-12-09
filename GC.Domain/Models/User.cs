@@ -15,7 +15,7 @@ namespace GlobalConnect.Domain.Models
         public string PasswordHash { get; set; } = string.Empty;
         public string PhotoUrl { get; set; } = string.Empty;
 
-        public string Role { get; set; } = "Provider"; // "Admin" or "Provider"
+        public string Role { get; set; } = UserRoles.Provider;
         public bool IsActive { get; set; } = false; // Default: Inactive until approved
 
         // Profile Data (Merged here since no Provider model)
@@ -24,7 +24,17 @@ namespace GlobalConnect.Domain.Models
         public string Bio { get; set; } = string.Empty;
         public string GoogleBookingUrl { get; set; } = string.Empty;
         public string Nationality { get; set; } = string.Empty;
+        public string PaymentInstructions { get; set; } = string.Empty;
 
+        public ICollection<AvailabilitySlot> AvailabilitySlots { get; set; } = new List<AvailabilitySlot>();
+        public ICollection<Appointment> ProviderAppointments { get; set; } = new List<Appointment>();
+        public ICollection<Appointment> PatientAppointments { get; set; } = new List<Appointment>();
+    }
 
+    public static class UserRoles
+    {
+        public const string Admin = "Admin";
+        public const string Provider = "Provider";
+        public const string Patient = "Patient";
     }
 }

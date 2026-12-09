@@ -1,0 +1,12 @@
+@page "/appointments"
+@rendermode InteractiveWebAssembly
+@inject GlobalConnectApi Api
+@inject AuthState Auth
+
+<section class="container py-5"><p class="gc-eyebrow">PATIENT PORTAL</p><h1>My appointments</h1>
+@if (!authorized) { <div class="alert alert-info">Please <a href="login">sign in as a patient</a>.</div> }
+else if (!string.IsNullOrEmpty(error)) { <div class="alert alert-danger">@error</div> }
+else { <div class="gc-table">@foreach (var item in appointments) { <article class="gc-appointment"><div><strong>@item.ProviderName</strong><div class="text-muted">@item.StartUtc.ToLocalTime().ToString("dddd, MMM d · HH:mm")</div></div><div><span class="badge text-bg-secondary">@item.Status</span>@if (item.Status == AppointmentStatus.AwaitingPayment) { <button class="btn btn-sm btn-success ms-2" @onclick="() => Pay(item)">I sent payment</button> }@if (item.Status == AppointmentStatus.Confirmed && !string.IsNullOrWhiteSpace(item.GoogleMeetUrl)) { <a class="btn btn-sm btn-primary ms-2" target="_blank" href="@item.GoogleMeetUrl">Join Google Meet</a> }@if (item.Status is not AppointmentStatus.Confirmed and not AppointmentStatus.PaymentRejected and not AppointmentStatus.Cancelled) { <button class="btn btn-sm btn-outline-danger ms-2" @onclick="() => Cancel(item)">Cancel</button> }</div></article> }</div> }
+</section>
+
+@code { private List<AppointmentSummaryDto> appointments = new(); private bool authorized; private string? error; protected override async Task OnInitializedAsync() { await Auth.InitializeAsync(); authorized = Auth.IsPatient; if (authorized) await Load(); } private async Task Load() { try { appointments = await Api.GetPatientAppointmentsAsync(); } catch (Exception ex) { error = ex.Message; } } private async Task Pay(AppointmentSummaryDto item) { await Api.SubmitPaymentAsync(item.Id); await Load(); } private async Task Cancel(AppointmentSummaryDto item) { await Api.CancelAsync(item.Id); await Load(); } }

@@ -1,0 +1,12 @@
+@page "/admin"
+@rendermode InteractiveWebAssembly
+@inject GlobalConnectApi Api
+@inject AuthState Auth
+
+<section class="container py-5"><p class="gc-eyebrow">ADMINISTRATION</p><h1>Provider approval</h1>
+@if (!authorized) { <div class="alert alert-info">Please sign in as an administrator.</div> }
+else if (!string.IsNullOrEmpty(error)) { <div class="alert alert-danger">@error</div> }
+else { <div class="gc-table">@foreach (var doctor in providers) { <article class="gc-appointment"><div><strong>@doctor.Name</strong><div class="text-muted">@doctor.Email · @doctor.Specialty</div></div><button class="btn btn-sm @(doctor.IsActive ? "btn-outline-danger" : "btn-success")" @onclick="() => Toggle(doctor)">@(doctor.IsActive ? "Deactivate" : "Approve")</button></article> }</div> }
+</section>
+
+@code { private bool authorized; private string? error; private List<ProviderAdminDto> providers = new(); protected override async Task OnInitializedAsync() { await Auth.InitializeAsync(); authorized = Auth.IsAdmin; if (authorized) await Load(); } private async Task Load() { try { providers = await Api.GetProvidersForAdminAsync(); } catch (Exception ex) { error = ex.Message; } } private async Task Toggle(ProviderAdminDto doctor) { await Api.ToggleProviderAsync(doctor.Id); await Load(); } }

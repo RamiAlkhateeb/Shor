@@ -1,5 +1,6 @@
 ﻿using GlobalConnect.Application.Modules.Provider.Interfaces;
 using Microsoft.Extensions.DependencyInjection;
+using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.Hosting;
 using System.Collections.Concurrent;
 using System.Text;
@@ -12,19 +13,22 @@ namespace GlobalConnect.Infrastructure.Services
 {
     public class TelegramBotService : BackgroundService
     {
-        private readonly ITelegramBotClient _botClient;
+        private readonly ITelegramBotClient? _botClient;
         private readonly IServiceProvider _serviceProvider;
-        private readonly string _botToken = "8599759300:AAEjySWRnkG21Cwyery5_YVxqD9tuwh8VcA";
 
         private static ConcurrentDictionary<long, List<int>> _userSearches = new();
-        public TelegramBotService(IServiceProvider serviceProvider)
+        public TelegramBotService(IServiceProvider serviceProvider, IConfiguration configuration)
         {
             _serviceProvider = serviceProvider;
-            _botClient = new TelegramBotClient(_botToken);
+            var botToken = configuration["Telegram:BotToken"];
+            if (!string.IsNullOrWhiteSpace(botToken))
+                _botClient = new TelegramBotClient(botToken);
         }
 
         protected override async Task ExecuteAsync(CancellationToken stoppingToken)
         {
+            if (_botClient is null)
+                return;
             var receiverOptions = new ReceiverOptions { AllowedUpdates = Array.Empty<UpdateType>() };
 
             _botClient.StartReceiving(

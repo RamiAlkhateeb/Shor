@@ -4,22 +4,23 @@ using FluentValidation;
 using FluentValidation.AspNetCore;
 using GlobalConnect.Application.Modules.Identity.DTOs;
 using GlobalConnect.Application.Modules.Provider.Interfaces;
+using GlobalConnect.Application.Modules.Appointments.Interfaces;
 using GlobalConnect.Domain.Models;
 using GlobalConnect.Infrastructure.Data;
 using GlobalConnect.Infrastructure.Services;
 using Infrastructure.Services;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
+using Microsoft.AspNetCore.DataProtection;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.IdentityModel.Tokens;
 using System.Text;
 var builder = WebApplication.CreateBuilder(args);
 
-
-AppContext.SetSwitch("Npgsql.EnableLegacyTimestampBehavior", true);
-// --- 1. GET JWT SETTINGS FROM CONFIG ---
-var jwtKey = builder.Configuration["JwtSettings:Key"] ?? "super_secret_key_must_be_long_enough_12345";
-var issuer = builder.Configuration["JwtSettings:Issuer"] ?? "GlobalConnectAPI";
-var audience = builder.Configuration["JwtSettings:Audience"] ?? "GlobalConnectClient";
+var jwtKey = builder.Configuration["Jwt:Key"];
+if (string.IsNullOrWhiteSpace(jwtKey) || jwtKey.Length < 32)
+    throw new InvalidOperationException("Jwt:Key must be set (at least 32 characters) through user secrets or environment variables.");
+var issuer = builder.Configuration["Jwt:Issuer"] ?? "GlobalConnectAPI";
+var audience = builder.Configuration["Jwt:Audience"] ?? "GlobalConnectClient";
 
 
 // Add services to the container.
@@ -33,7 +34,10 @@ builder.Services.AddScoped<IProviderService, ProviderService>();
 builder.Services.AddScoped<IAdminService , AdminService>();
 builder.Services.AddScoped<IJwtTokenGenerator, JwtTokenGenerator>();
 builder.Services.AddScoped<IAuthService, AuthService>();
+builder.Services.AddScoped<IAppointmentService, AppointmentService>();
+builder.Services.AddScoped<IGoogleCalendarService, GoogleCalendarService>();
 builder.Services.AddHostedService<TelegramBotService>();
+builder.Services.AddDataProtection().SetApplicationName("GlobalConnect");
 
 // Configure Authentication
 builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
@@ -45,10 +49,11 @@ builder.Services.AddAuthentication(JwtBearerDefaults.AuthenticationScheme)
             ValidateAudience = true,
             ValidateLifetime = true,
             ValidateIssuerSigningKey = true,
-            ValidIssuer = builder.Configuration["Jwt:Issuer"],
-            ValidAudience = builder.Configuration["Jwt:Audience"],
-            IssuerSigningKey = new SymmetricSecurityKey(
-                Encoding.UTF8.GetBytes(builder.Configuration["Jwt:Key"]!))
+            ValidIssuer = issuer,
+            ValidAudience = audience,
+            IssuerSigningKey = new SymmetricSecurityKey(Encoding.UTF8.GetBytes(jwtKey)),
+            NameClaimType = System.Security.Claims.ClaimTypes.NameIdentifier,
+            RoleClaimType = System.Security.Claims.ClaimTypes.Role
         };
     });
 
@@ -63,22 +68,12 @@ builder.Services.AddValidatorsFromAssemblyContaining<RegisterRequest>(); // Find
 builder.Services.AddDbContext<GlobalConnectDbContext>(options =>
     options.UseSqlite(builder.Configuration.GetConnectionString("DefaultConnection")));
 
-builder.Services.AddCors(opt =>
-{
-    opt.AddPolicy("CorsPolicy", policy =>
-    {
-        policy.AllowAnyHeader().AllowAnyMethod().WithOrigins("http://localhost:3000" , "http://localhost:5173");
-    });
-});
-
-// 1. Add CORS
 builder.Services.AddCors(options =>
 {
-    options.AddPolicy("AllowAngular", policy =>
+    options.AddPolicy("GlobalConnectFrontend", policy =>
     {
         policy.WithOrigins(
-            "http://localhost:4200",
-            "http://localhost:5173",
+            "https://localhost:7230",
             "http://localhost:5288"
             )
               .AllowAnyHeader()
@@ -90,17 +85,19 @@ builder.Services.AddCors(options =>
 
 var app = builder.Build();
 
-// 2. Use CORS (Must be between UseRouting and UseAuthorization)
-app.UseCors("AllowAngular");
+app.UseCors("GlobalConnectFrontend");
 
 // Configure the HTTP request pipeline.
-
-app.UseSwagger();
-app.UseSwaggerUI();
+// Swagger exposes every endpoint, so it is only served while developing.
+if (app.Environment.IsDevelopment())
+{
+    app.UseSwagger();
+    app.UseSwaggerUI();
+}
 
 
 app.UseHttpsRedirection();
-app.UseCors("CorsPolicy");
+app.UseAuthentication();
 app.UseAuthorization();
 
 app.MapControllers();
@@ -113,7 +110,8 @@ using (var scope = app.Services.CreateScope())
     // Auto-migrate (creates .db file if not exists)
     context.Database.Migrate();
 
-    if (!context.Users.Any())
+    // Demo accounts all share the password "password123", so they are only seeded while developing.
+    if (app.Environment.IsDevelopment() && !context.Users.Any())
     {
         // Password: "password123" (Hashed with BCrypt)
         string defaultHash = BCrypt.Net.BCrypt.HashPassword("password123");
@@ -126,7 +124,7 @@ using (var scope = app.Services.CreateScope())
                 Email = "admin@example.com",
                 MobileNumber = "0000",
                 PasswordHash = defaultHash,
-                Role = "Admin",
+                Role = UserRoles.Admin,
                 Nationality = "Saudi Arabia",
                 IsActive = true,
                 PhotoUrl = "https://randomuser.me/api/portraits/women/44.jpg"
@@ -139,7 +137,7 @@ using (var scope = app.Services.CreateScope())
                 Email = "Ahmed@example.com",
                 MobileNumber = "01012345678",
                 PasswordHash = defaultHash,
-                Role = "Provider",
+                Role = UserRoles.Provider,
                 Specialty = "Cardiologist",
                 Bio = "Senior consultant with 15 years experience in interventional cardiology.",
                 Nationality = "Egypt",
@@ -154,7 +152,7 @@ using (var scope = app.Services.CreateScope())
                 Email = "Sara@example.com",
                 MobileNumber = "01112345678",
                 PasswordHash = defaultHash,
-                Role = "Provider",
+                Role = UserRoles.Provider,
                 Specialty = "Dermatologist",
                 Bio = "Specialist in cosmetic dermatology and laser treatments.",
                 Nationality = "Egypt",
@@ -169,7 +167,7 @@ using (var scope = app.Services.CreateScope())
                 Email = "omar@example.com",
                 MobileNumber = "01212345678",
                 PasswordHash = defaultHash,
-                Role = "Provider",
+                Role = UserRoles.Provider,
                 Specialty = "Psychiatrist",
                 Bio = "Helping you achieve mental wellness and balance.",
                 Nationality = "Saudi Arabia",
@@ -184,7 +182,7 @@ using (var scope = app.Services.CreateScope())
                 Email = "newuser@exmaple.com",
                 MobileNumber = "01512345678",
                 PasswordHash = defaultHash,
-                Role = "Provider",
+                Role = UserRoles.Provider,
                 Specialty = "General Practitioner",
                 Nationality = "Saudi Arabia",
                 IsActive = false, // <--- Pending Admin Approval

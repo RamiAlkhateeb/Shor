@@ -1,0 +1,43 @@
+@page "/provider/{ProviderId:int}"
+@rendermode InteractiveWebAssembly
+@inject GlobalConnectApi Api
+@inject AuthState Auth
+
+<PageTitle>Doctor profile | GlobalConnect</PageTitle>
+
+<section class="container py-5">
+    @if (loading) { <p class="text-muted">Loading profile…</p> }
+    else if (provider is null) { <div class="alert alert-warning">Doctor not found.</div> }
+    else
+    {
+        <div class="row g-5"><div class="col-lg-5"><img class="gc-profile-photo" src="@(string.IsNullOrWhiteSpace(provider.PhotoUrl) ? "https://ui-avatars.com/api/?background=0d6efd&color=fff&size=320&name=" + Uri.EscapeDataString(provider.Name) : provider.PhotoUrl)" alt="@provider.Name" /></div>
+        <div class="col-lg-7"><p class="gc-eyebrow">@provider.Specialty</p><h1>@provider.Name</h1><p class="lead">@provider.Bio</p><p class="text-muted">Based in @provider.Nationality</p>
+            <hr /><h2 class="h4">Choose an available time</h2>
+            @if (!Auth.IsAuthenticated) { <div class="alert alert-info">Please <a href="login">sign in as a patient</a> to reserve a time.</div> }
+            @if (!slots.Any()) { <p class="text-muted">No upcoming availability is currently published.</p> }
+            <div class="d-flex flex-wrap gap-2">
+                @foreach (var slot in slots) { <button class="btn btn-outline-primary" @onclick="() => Reserve(slot)">@slot.StartUtc.ToLocalTime().ToString("ddd, MMM d · HH:mm")</button> }
+            </div>
+            @if (appointment is not null) { <div class="alert alert-success mt-4"><strong>Time reserved.</strong><br />@appointment.PaymentInstructions<br /><button class="btn btn-success mt-3" @onclick="SubmitPayment">I have sent payment</button></div> }
+            @if (!string.IsNullOrEmpty(error)) { <div class="alert alert-danger mt-3">@error</div> }
+        </div></div>
+    }
+</section>
+
+@code {
+    [Parameter] public int ProviderId { get; set; }
+    private ProviderProfileDto? provider; private List<AvailabilitySlotDto> slots = new(); private AppointmentSummaryDto? appointment; private bool loading = true; private string? error;
+    protected override async Task OnParametersSetAsync()
+    {
+        loading = true; error = null;
+        try { provider = await Api.GetProviderAsync(ProviderId); slots = await Api.GetProviderAvailabilityAsync(ProviderId); await Auth.InitializeAsync(); }
+        catch (Exception ex) { error = ex.Message; }
+        finally { loading = false; }
+    }
+    private async Task Reserve(AvailabilitySlotDto slot)
+    {
+        if (!Auth.IsPatient) { error = "Please sign in with a patient account to book this doctor."; return; }
+        try { appointment = await Api.CreateAppointmentAsync(slot.Id); slots.Remove(slot); } catch (Exception ex) { error = ex.Message; }
+    }
+    private async Task SubmitPayment() { if (appointment is null) return; try { await Api.SubmitPaymentAsync(appointment.Id); appointment.Status = AppointmentStatus.PaymentSubmitted; } catch (Exception ex) { error = ex.Message; } }
+}

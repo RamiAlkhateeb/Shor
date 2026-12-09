@@ -9,6 +9,8 @@
     <Project Path="GC.Application/Application.csproj" />
     <Project Path="GC.Domain/Domain.csproj" />
     <Project Path="GC.Infrastructure/Infrastructure.csproj" />
+    <Project Path="Shor.Blazor/Shor.Blazor/Shor.Blazor.csproj" />
+    <Project Path="Shor.Blazor/Shor.Blazor.Client/Shor.Blazor.Client.csproj" />
   </Folder>
   <Folder Name="/tests/">
     <Project Path="GlobalConnect.UnitTests/GlobalConnect.UnitTests.csproj" />

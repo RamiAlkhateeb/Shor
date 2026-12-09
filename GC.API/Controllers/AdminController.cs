@@ -1,11 +1,14 @@
 ﻿using Application.Modules.Admin.Interfaces;
 using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Authorization;
+using GlobalConnect.Domain.Models;
 
 namespace API.Controllers
 {
     [Route("api/[controller]")]
     [ApiController]
+    [Authorize(Roles = UserRoles.Admin)]
     public class AdminController : ControllerBase
     {
         private readonly IAdminService _adminService;

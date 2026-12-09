@@ -49,10 +49,17 @@ namespace GlobalConnect.API.Controllers
             {
                 return BadRequest(new { error = ex.Message });
             }
-            catch (Exception ex)
+            catch (Exception)
             {
                 return StatusCode(500, new { error = "Internal server error during profile update." });
             }
+        }
+
+        [HttpPut("payment-instructions")]
+        public async Task<IActionResult> UpdatePaymentInstructions([FromBody] string paymentInstructions)
+        {
+            await _providerService.UpdatePaymentInstructionsAsync(GetUserId(), paymentInstructions);
+            return NoContent();
         }
 
 

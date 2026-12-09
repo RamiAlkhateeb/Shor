@@ -29,7 +29,8 @@ namespace API.Controllers
                     Bio = u.Bio,
                     Nationality = u.Nationality, // Ensure this exists in your Entity/DTO
                     PhotoUrl = u.PhotoUrl,       // Ensure this exists
-                    GoogleBookingUrl = u.GoogleBookingUrl
+                    GoogleBookingUrl = u.GoogleBookingUrl,
+                    PaymentInstructions = u.PaymentInstructions
                 })
                 .FirstOrDefaultAsync();
 
