@@ -1,0 +1,245 @@
+<title>Shor workflow mockup</title>
+<meta name="claude:search" content="Clickable mockup of Shor, an online therapy booking service in Arabic and English. Walk through 18 linked screens as the patient, the team and the therapist: intake, matching, choosing a time, paying, the video session and payouts. A step map on a deep teal panel sits beside a phone or browser window on an apricot ground. Also: prototype, user flow, wireframe, app demo.">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link href="https://fonts.googleapis.com/css2?family=Alexandria:wght@500;600&family=IBM+Plex+Sans+Arabic:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;--stage:light-dark(#f8d3ae,#17383e);--ink:light-dark(#12343a,#f3ebe2);--soft:light-dark(#5a4632,#c3d3d2);--deep:light-dark(#0c454d,#06211f);--card:light-dark(#fff3e6,#0f2b30);
+--pat:#ffb27a;--team:#a9dedb;--ther:#ffe38f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:16px}
+body{background:var(--stage);color:var(--ink);font:16px/1.55 "IBM Plex Sans Arabic",system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3,.dis{font-family:Alexandria,"IBM Plex Sans Arabic",system-ui,sans-serif;font-weight:600;line-height:1.2;margin:0;text-wrap:balance}
+p{margin:0}button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:start}
+button:focus-visible,input:focus-visible{outline:3px solid #e8793a;outline-offset:2px}
+button:disabled{cursor:not-allowed;opacity:.5}
+
+.page{display:grid;grid-template-columns:clamp(270px,28vw,372px) minmax(0,1fr);grid-template-areas:"top stage" "map stage";grid-template-rows:auto 1fr;min-height:100vh}
+.top,.map{background:var(--deep);color:#fff;padding-left:max(24px,env(safe-area-inset-left,0px));padding-right:20px}
+.top{grid-area:top;margin-top:calc(-1*env(safe-area-inset-top,0px));padding-top:calc(env(safe-area-inset-top,0px) + 26px);padding-bottom:12px}
+.top h1{font-size:clamp(25px,2.3vw,32px);line-height:1.1}
+.top p{margin-top:8px;font-size:14px;color:#cfe3e2}
+.map{grid-area:map;padding-bottom:28px}
+.graph{position:relative}
+.graph svg{position:absolute;left:0;top:0;pointer-events:none}
+.ph{height:34px;padding:12px 0 0 66px;font-size:13px;color:#a9c9c8;line-height:1.4}
+.st{display:flex;align-items:center;gap:8px;width:100%;height:36px;padding:0 10px 0 66px;border-radius:10px;font-size:15px;color:#fff}
+.st span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.st small{font-size:13px;color:#a9c9c8}
+.st:hover{background:#ffffff14}.st[aria-current]{background:#fff;color:#0c454d;font-weight:600}.st[aria-current] small{color:#3d6a70}
+
+.stage{grid-area:stage;padding:22px max(3vw,16px,env(safe-area-inset-right,0px)) 40px max(3vw,16px)}
+.bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:space-between;margin-bottom:20px}
+.seg{display:flex;background:var(--card);border-radius:12px;padding:4px}
+.seg button{min-height:40px;padding:0 14px;border-radius:9px;font-size:15px}
+.seg [aria-pressed=true]{background:#0c454d;color:#fff}
+.nav{display:flex;gap:8px;flex:1 1 280px;justify-content:flex-end}
+.nav button{min-height:48px;padding:0 18px;border-radius:12px;font-weight:600;font-size:15px;line-height:1.25}
+#prev{background:var(--card)}#next{background:#0c454d;color:#fff}
+:root[data-theme=dark] #next{background:#ffb27a;color:#12343a}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) #next{background:#ffb27a;color:#12343a}}
+.show{display:grid;gap:26px 40px;justify-content:center;max-width:1040px;margin-inline:auto}
+.show.phone{grid-template-columns:372px minmax(0,400px)}
+.show.desk{grid-template-columns:minmax(0,1fr)}
+.show.desk .note{order:-1}
+.note{align-self:center}
+.who{display:inline-block;padding:3px 12px;border-radius:99px;color:#12343a;font-size:14px;font-weight:600}
+.note h2{font-size:clamp(23px,2.2vw,30px);margin:12px 0 10px}
+.note dl{margin:18px 0 0;display:grid;gap:14px}.note dt{font-weight:600;font-size:15px}.note dd{margin:2px 0 0;color:var(--soft);font-size:15px}
+.show.desk .note dl{grid-template-columns:repeat(auto-fit,minmax(240px,1fr))}
+.ask{background:var(--card);border-radius:14px;padding:12px 16px}
+
+/* the product */
+.dev{color-scheme:light;background:#fff;color:#17343a;overflow:hidden;container-type:inline-size;box-shadow:0 26px 50px -22px #12343a80}
+.phone .dev{border:10px solid #10262a;border-radius:46px;height:760px;display:flex;flex-direction:column}
+.desk .dev{border-radius:16px;border:1px solid #10262a30}
+.chrome{display:flex;align-items:center;gap:7px;background:#e3e9e8;padding:10px 14px;font-size:13px;color:#46616a}
+.chrome i{width:11px;height:11px;border-radius:50%;background:#b5c3c4}.chrome b{font-weight:400;background:#fff;border-radius:8px;padding:2px 14px;margin-inline-start:10px}
+.hd{display:flex;align-items:center;justify-content:space-between;padding:14px 20px 10px;flex:none}
+.logo{display:flex;align-items:center;gap:8px;font:600 20px Alexandria,sans-serif;color:#0f5a63}
+.hd small{font-size:13px;color:#506a72}
+.scr{flex:1;overflow-y:auto;padding:6px 20px 20px}
+.ft{flex:none;padding:12px 20px 20px;background:#fff;border-top:1px solid #e4ecec;display:grid;gap:8px}
+.scr h3{font-size:23px;line-height:1.35}.sub{color:#506a72;margin-top:6px;font-size:15px}
+.cta,.alt{display:flex;justify-content:center;align-items:center;gap:8px;min-height:50px;width:100%;border-radius:14px;font-weight:600;padding:8px 16px;text-align:center}
+.cta{background:#0f5a63;color:#fff}.cta:hover:enabled{background:#0a464d}.alt{background:#e6f1f0;color:#0f5a63}.alt:hover{background:#d6e8e6}
+.prog{height:6px;border-radius:9px;background:#e6f1f0;margin-bottom:20px}.prog i{display:block;height:100%;border-radius:9px;background:#e8793a}
+.opts{display:grid;gap:10px;margin-top:18px}
+.op{display:flex;gap:12px;align-items:center;min-height:62px;width:100%;padding:10px 16px;border-radius:16px;background:#f3f7f7;border:2px solid transparent}
+.op b{font-weight:600;display:block}.op small{color:#506a72;font-size:14px}
+.op::before{content:"";flex:none;width:22px;height:22px;border-radius:50%;border:2px solid #8aa3a7;background:#fff}
+.on.op{background:#e6f1f0;border-color:#0f5a63}.on.op::before{border:7px solid #0f5a63}
+.sq.op::before{border-radius:7px}.sq.on.op::before{border:0;background:#0f5a63 url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='3.5'%3E%3Cpath d='M5 12.5l5 5 9-11'/%3E%3C/svg%3E") center/16px no-repeat}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px}
+.chip{min-height:44px;padding:6px 16px;border-radius:99px;background:#f3f7f7;border:2px solid transparent;font-size:15px}
+.chip.on{background:#0f5a63;color:#fff}
+.lab{display:block;font-weight:600;margin-top:18px;font-size:15px}
+.inp{width:100%;min-height:48px;margin-top:6px;border:1.5px solid #9fb5b8;border-radius:12px;padding:8px 14px;font:inherit;font-size:16px;background:#fff;color:inherit}
+.box{background:#f3f7f7;border-radius:18px;padding:16px;margin-top:16px}.warm{background:#fdebdb}
+.tag{display:inline-block;background:#e6f1f0;color:#0f5a63;border-radius:8px;padding:2px 10px;font-size:14px;margin:0 0 4px;margin-inline-end:4px}.tag.w{background:#fbdcc3;color:#7a3a10}
+.row{display:flex;justify-content:space-between;gap:12px;align-items:center}.row+.row{margin-top:8px}
+.muted{color:#506a72;font-size:14px}
+.pt{display:flex;gap:14px;align-items:center}.pt svg{flex:none;border-radius:20px}
+.tcard{border:2px solid #e0eaea;border-radius:20px;padding:14px;margin-top:14px}.tcard.on{border-color:#0f5a63;background:#f4faf9}
+.tl{list-style:none;padding:0;margin:20px 0 0;display:grid;gap:18px}.tl li{display:flex;gap:14px}.tl li::before{content:"";flex:none;width:18px;height:18px;margin-top:3px;border-radius:50%;border:3px solid #b9cccd}
+.tl .done::before{background:#0f5a63;border-color:#0f5a63}.tl .now::before{border-color:#e8793a;background:#fdebdb}
+.slots{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:10px}.slots .chip{text-align:center;border-radius:12px;padding:6px}
+.price{font:600 30px Alexandria,sans-serif;color:#0f5a63}
+.pop{position:absolute;inset:0;background:#10262ab0;display:flex;align-items:flex-end}.pop>div{background:#fff;border-radius:26px 26px 0 0;padding:24px 20px;width:100%;display:grid;gap:12px}
+.err{background:#fde3df;color:#8c1f10;border-radius:14px;padding:12px 16px;margin-top:14px}
+.call{flex:1;color:#fff;position:relative;display:flex;flex-direction:column;justify-content:flex-end;overflow:hidden}
+.call>svg{position:absolute;inset:auto 0 84px;width:100%;height:auto}
+.me{position:absolute;top:16px;inset-inline-end:16px;width:92px;height:124px;border-radius:16px;overflow:hidden;background:#fff;border:3px solid #fff;display:grid;place-items:center;color:#17343a;font-size:13px}
+.ctl{position:relative;display:flex;justify-content:center;gap:10px;padding:18px 12px 24px;background:#082a30}
+.ctl button{display:grid;justify-items:center;align-content:center;gap:2px;width:74px;height:62px;border-radius:16px;background:#ffffff1f;font-size:13px}.ctl .on{background:#fff;color:#0c3a42}.ctl .end{background:#d13c25}
+.cap{position:absolute;top:16px;inset-inline-start:16px;background:#082a30b0;border-radius:12px;padding:6px 12px;font-size:14px;max-width:210px}
+.stars{display:flex;gap:6px;margin-top:16px;direction:inherit}.stars button{width:52px;height:52px;border-radius:14px;background:#f3f7f7;display:grid;place-items:center;color:#a5b9bb}.stars .on{background:#fdebdb;color:#e8793a}
+.adm{display:grid;grid-template-columns:170px minmax(0,1fr);min-height:520px}
+.side{background:#f3f7f7;padding:18px 12px;display:grid;gap:4px;align-content:start}.side span{padding:8px 12px;border-radius:10px;font-size:15px;color:#46616a}.side .on{background:#0f5a63;color:#fff}.side .logo{padding:0 10px 12px}
+.work{padding:22px}.work h3{font-size:22px}
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,8fr);gap:18px;margin-top:16px}.two .box{margin:0}
+.cand{display:flex;gap:12px;align-items:center;width:100%;padding:12px;border-radius:16px;border:2px solid #e0eaea;margin-bottom:10px}.cand svg{flex:none;border-radius:16px}.cand.on{border-color:#0f5a63;background:#f4faf9}.cand>span{flex:1}
+.fit{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 12px;margin-top:2px}.fit i{font-style:normal;color:#0f5a63}.fit i.no{color:#6b7f84;text-decoration:line-through}
+.acts{display:flex;gap:10px;margin-top:16px;flex-wrap:wrap}.acts button{width:auto;flex:1 1 180px}
+.doc{background:#fff;border-radius:10px;padding:22px 18px;text-align:center;box-shadow:0 6px 18px -8px #12343a66}
+table{width:100%;border-collapse:collapse;margin-top:16px;font-variant-numeric:tabular-nums}th{text-align:start;font-weight:500;font-size:14px;color:#506a72}th,td{padding:12px 8px;border-bottom:1px solid #e0eaea}
+td .chip{min-height:40px;font-size:14px;white-space:nowrap}
+@container(max-width:620px){.adm{grid-template-columns:minmax(0,1fr);min-height:0}.side{display:flex;flex-wrap:wrap;padding:10px}.side .logo{width:100%;padding:4px 10px}.side span{padding:5px 10px;font-size:14px}.two{grid-template-columns:minmax(0,1fr)}.work{padding:18px 16px}
+table thead{display:none}table tr{display:grid;grid-template-columns:1fr 1fr;padding-block:10px;border-bottom:1px solid #e0eaea}table td{border:0;padding:3px 0}table td::before{content:attr(data-l);display:block;font-size:13px;color:#506a72}}
+@media(max-width:1180px){.show.phone{grid-template-columns:minmax(0,372px)}.show.phone .note{order:-1}}
+@media(max-width:1180px) and (min-width:681px){.st small{display:none}.st{font-size:14px;padding-right:4px}}
+@media(max-width:680px){.page{grid-template-columns:minmax(0,1fr);grid-template-areas:"top" "stage" "map";grid-template-rows:none}.top,.map{padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px))}.map{padding-top:14px;padding-bottom:calc(28px + env(safe-area-inset-bottom,0px))}
+.top{padding-bottom:18px}.stage{padding-inline:max(5vw,16px)}.phone .dev{height:auto;min-height:640px;border-width:7px;border-radius:36px}.call{min-height:560px}.nav{flex-basis:100%}#next{flex:1}.show{gap:20px}}
+</style>
+
+<div class="page">
+<header class="top"><h1>Shor, from first question to finished session</h1><p>One patient's case, passed between three people. Pick any step, or use the app itself. All names, prices and numbers are samples.</p></header>
+<main class="stage" id="stage">
+  <div class="bar"><div class="seg" role="group" aria-label="App language"><button id="l-ar" data-lang="ar">العربية</button><button id="l-en" data-lang="en">English</button></div>
+  <div class="nav"><button id="prev">Back</button><button id="next">Next</button></div></div>
+  <div class="show" id="show"><div class="dev" id="dev"></div><section class="note" id="note" aria-live="polite"></section></div>
+</main>
+<nav class="map" aria-label="All steps"><div class="graph" id="graph"></div></nav>
+</div>
+
+<script>{
+const $=i=>document.getElementById(i),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const S={lang:'ar',step:'home',who:'me',needs:['anxiety','sleep'],risk:'no',gender:'f',mode:'video',when:['eve'],land:'de',name:null,ok1:true,ok2:true,picks:null,th:null,slot:4,pop:false,fail:false,app:null,req:null,mic:true,cam:true,weak:false,stars:5,again:null,done:['samer']};
+const t=(a,e)=>S.lang=='ar'?a:e;
+const NEED={anxiety:['القلق','Anxiety'],mood:['الحزن والاكتئاب','Low mood'],sleep:['صعوبة النوم','Trouble sleeping'],trauma:['الصدمات','Trauma'],rel:['العلاقات','Relationships'],kids:['التربية','Parenting'],grief:['الفقدان','Grief'],abroad:['الحياة في الغربة','Life abroad'],stress:['ضغط العمل','Work stress']};
+const WHO={me:['لي أنا','For me','جلسة فردية','One-to-one session'],couple:['لي ولشريكي','For me and my partner','جلسة مشتركة','Joint session'],child:['لطفلي','For my child','بحضور أحد الوالدين','With a parent present']};
+const WHEN={mor:['صباحاً','Mornings'],aft:['بعد الظهر','Afternoons'],eve:['مساءً','Evenings'],wkd:['نهاية الأسبوع','Weekends']};
+const T={
+lama:{n:['لمى الخطيب','Lama Khatib'],r:['أخصائية نفسية عيادية','Clinical psychologist'],g:'f',y:9,s:['anxiety','sleep','stress'],w:['eve','aft'],l:['العربية، الإنجليزية','Arabic, English'],b:['أساعد على فهم القلق والتعامل معه بخطوات صغيرة وواضحة.','I help people understand anxiety and work through it in small, clear steps.'],a:['#e9b68f','#3a2620','#e8793a',0]},
+heba:{n:['هبة درويش','Heba Darwish'],r:['معالجة نفسية','Psychotherapist'],g:'f',y:6,s:['trauma','abroad','anxiety'],w:['eve','wkd'],l:['العربية، الألمانية','Arabic, German'],b:['أعمل مع من بدؤوا حياة جديدة بعيداً عن بلدهم.','I work with people building a new life far from home.'],a:['#f0c5a0','#5fa8a8','#0f5a63',1]},
+samer:{n:['سامر حداد','Samer Haddad'],r:['مرشد نفسي','Counselling psychologist'],g:'m',y:12,s:['rel','grief','mood'],w:['mor','eve'],l:['العربية','Arabic'],b:['أرافق الأزواج والأفراد في فترات الفقدان والتغيير.','I support couples and individuals through loss and change.'],a:['#d99f77','#2c2422','#4d7f94',2]},
+karim:{n:['كريم نصار','Karim Nassar'],r:['أخصائي نفسي للأطفال','Child psychologist'],g:'m',y:7,s:['kids','stress','anxiety'],w:['aft','wkd'],l:['العربية، الإنجليزية','Arabic, English'],b:['أعمل مع الأطفال وأهاليهم باللعب والحوار.','I work with children and their parents through play and conversation.'],a:['#e3ad84','#7a4a2c','#c9973c',2]}};
+const L=p=>t(p[0],p[1]),nm=k=>L(T[k].n);
+const fit=k=>{const x=T[k],m=S.needs.filter(n=>x.s.includes(n));return{m,need:!!m.length,gen:S.gender=='any'||S.gender==x.g,time:!S.when.length||S.when.some(w=>x.w.includes(w))}};
+const score=k=>{const f=fit(k);return f.m.length*2+f.gen*3+f.time};
+const rank=()=>Object.keys(T).sort((a,b)=>score(b)-score(a));
+const best=()=>{const r=rank(),n=r.filter(k=>fit(k).need);return(n.length?n:r).slice(0,2)},picks=()=>S.picks??best(),th=()=>picks().includes(S.th)?S.th:(picks()[0]??'lama');
+const pname=()=>esc(S.name??t('رنا','Rana'));
+const price=()=>S.land=='de'?t('45 يورو','€45'):t('180 درهماً','180 AED');
+const TZ={de:'Europe/Berlin',ae:'Asia/Dubai'},city=()=>S.land=='de'?t('برلين','Berlin'):t('دبي','Dubai');
+const slots=[];{const d=new Date();for(let i=1;i<4;i++)for(const [h,m] of[[13,0],[16,0],[17,30]])slots.push(new Date(Date.UTC(d.getFullYear(),d.getMonth(),d.getDate()+i,h,m)))}
+const f=(d,o,z)=>new Intl.DateTimeFormat(t('ar-SY-u-nu-latn','en-GB'),{...o,timeZone:z}).format(d);
+const day=(d,z)=>f(d,{weekday:'long',day:'numeric',month:'long'},z),hr=(d,z)=>f(d,{hour:'2-digit',minute:'2-digit',hour12:false},z);
+const slot=()=>slots[S.slot],mine=()=>TZ[S.land],DAM='Asia/Damascus';
+
+const face=(k,z=64)=>{const[sk,h,c,v]=T[k]?.a??['#edbd96','#4a2c22','#c9973c',0];return`<svg width="${z}" height="${z}" viewBox="0 0 100 100" aria-hidden="true"><rect width="100" height="100" fill="${v==1?'#fbdcc3':'#cfe5e3'}"/>${v==0?`<path d="M24 82V44a26 27 0 0 1 52 0v38z" fill="${h}"/>`:''}${v==1?`<path d="M20 100C22 74 22 62 22 45a28 29 0 0 1 56 0c0 17 0 29 2 55z" fill="${h}"/>`:''}<path d="M10 104c2-22 18-29 40-29s38 7 40 29z" fill="${c}"/><path d="M50 75c22 0 38 7 40 29H62c2-12-4-22-12-29z" fill="#0002"/><path d="M41 62h18v13a9 8 0 0 1-18 0z" fill="${sk}"/><path d="M41 66c6 5 12 5 18 0v5c-6 4-12 4-18 0z" fill="#0002"/><ellipse cx="50" cy="48" rx="18" ry="21" fill="${sk}"/>${v==0?`<path d="M31 47c0-20 12-24 21-24 11 0 18 8 17 24-7-3-13-8-17-15-4 8-12 13-21 15z" fill="${h}"/>`:v==1?`<path d="M31 45c2-15 10-20 19-20s17 5 19 20c-4-8-10-12-19-12s-15 4-19 12z" fill="#4a8d8d"/><path d="M30 60c6 18 34 18 40 0l3 20c-14 9-32 9-46 0z" fill="${h}"/>`:`<path d="M31 45c-3-20 9-25 20-25s21 6 18 25c-2-7-5-10-8-12-8 3-17 3-23 0-3 3-5 6-7 12z" fill="${h}"/><path d="M32 52c2 14 8 20 18 20s16-6 18-20c-3 8-9 9-18 9s-15-1-18-9z" fill="${h}"/>`}<g fill="#2a1c18"><circle cx="43" cy="48" r="2.1"/><circle cx="57" cy="48" r="2.1"/></g><path d="M44 ${v==2?62:58}q6 4 12 0" fill="none" stroke="${v==2?'#f2d6c2':'#8c3f2c'}" stroke-width="2" stroke-linecap="round"/></svg>`};
+const P={lock:'M6 11h12v9H6zM8.500 11V8a3.500 3.500 0 0 1 7 0v3',mic:'M12 3a3 3 0 0 1 3 3v5a3 3 0 0 1-6 0V6a3 3 0 0 1 3-3zM6 11a6 6 0 0 0 12 0M12 17v4',cam:'M3 7h12v10H3zM15 11l6-3v8l-6-3',net:'M4 10a12 12 0 0 1 16 0M7.500 14a7 7 0 0 1 9 0M12 18h.01',end:'M4 14c5-5 11-5 16 0l-2 3-4-2v-2h-4v2l-4 2z',star:'M12 3l2.700 5.800 6.300.8-4.600 4.300 1.200 6.300L12 17.100 6.400 20.200l1.200-6.300L3 9.600l6.300-.8z',cal:'M4 6h16v14H4zM4 10h16M8 3v4M16 3v4'};
+const ic=(n,z=22,fill='none')=>`<svg width="${z}" height="${z}" viewBox="0 0 24 24" fill="${fill}" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${P[n]}"/></svg>`;
+const mark='<svg width="26" height="28" viewBox="0 0 26 28" aria-hidden="true"><path d="M1 28V13a12 13 0 0 1 24 0v15z" fill="#0f5a63"/><path d="M6 28V14a7 8 0 0 1 14 0v14z" fill="#ffb27a"/><circle cx="13" cy="16" r="3" fill="#fff"/></svg>';
+const go=(l,id,c='cta',x='')=>`<button class="${c}" data-go="${id}" ${x}>${l}</button>`;
+const set=(l,k,v,c='op')=>`<button class="${c} ${S[k]==v?'on':''}" aria-pressed="${S[k]==v}" data-set="${k}:${v}">${l}</button>`;
+const tog=(l,k,v,c='chip')=>`<button class="${c} ${S[k].includes(v)?'on':''}" aria-pressed="${S[k].includes(v)}" data-tog="${k}:${v}">${l}</button>`;
+const phone=(body,foot='',tag='')=>`<div class="hd"><span class="logo">${mark}${t('شور','Shor')}</span><small>${tag}</small></div><div class="scr">${body}</div>${foot?`<div class="ft">${foot}</div>`:''}`;
+const quiz=(n,h,sub,body,next,x='')=>phone(`<div class="prog"><i style="width:${n*20}%"></i></div><h3>${h}</h3>${sub?`<p class="sub">${sub}</p>`:''}${body}`,go(t('متابعة','Continue'),next,'cta',x),t(`السؤال ${n} من 5`,`Question ${n} of 5`));
+const adm=(on,body)=>`<div class="chrome" dir="ltr"><i></i><i></i><i></i><b>Shor team area</b></div><div class="adm"><div class="side"><div class="logo">${mark}${t('شور','Shor')}</div>${[['الطلبات','Requests'],['الحجوزات','Bookings'],['المعالجون','Therapists'],['المدفوعات','Payouts']].map((x,i)=>`<span class="${i==on?'on':''}">${L(x)}</span>`).join('')}</div><div class="work">${body}</div></div>`;
+const tags=(a,c='')=>a.map(n=>`<span class="tag ${c}">${L(NEED[n])}</span>`).join('');
+
+const window_=`<svg viewBox="0 0 330 270" width="100%" style="display:block;border-radius:26px" aria-hidden="true"><defs><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ffd9a8"/><stop offset="1" stop-color="#f79a62"/></linearGradient><clipPath id="ar"><path d="M75 226V122C75 66 120 34 165 20c45 14 90 46 90 102v104z"/></clipPath></defs><rect width="330" height="270" fill="#0f5a63"/>${[0,1,2,3,4,5].map(i=>`<rect y="${i*45}" width="330" height="22" fill="#1b6f78"/>`).join('')}<path d="M57 230V120C57 54 112 18 165 2c53 16 108 52 108 118v110z" fill="#f6e3cf"/><g clip-path="url(#ar)"><rect width="330" height="270" fill="url(#sk)"/><circle cx="196" cy="112" r="27" fill="#fff3dc"/><path d="M60 180c30-22 62-26 96-12s70 6 110-14v90H60z" fill="#d9764a"/><path d="M60 230v-34h18v-16h22v16h14v-26c0-9 7-14 14-18 7 4 14 9 14 18v26h16v-12h26v12h12v-40h8v40h20v-20h24v20h20v34z" fill="#7d3f36"/><g fill="#ffd9a8"><path d="M86 202h6v8h-6zM126 184h5v9h-5zM168 206h6v8h-6zM222 200h6v8h-6z"/></g><path d="M75 226V122C75 66 120 34 165 20c-34 20-76 50-76 104v102z" fill="#0f5a6333"/></g><path d="M40 224h250v16H40z" fill="#fff4e6"/><path d="M40 240h250v7H40z" fill="#d8b592"/>
+<g transform="translate(112 184)"><path d="M0 0h26c0 14-6 16-5 26 1 8 2 12-1 14H6c-3-2-2-6-1-14C6 16 0 14 0 0z" fill="#ffffffb0"/><path d="M2 9h22c-1 9-5 11-4 18 1 6 1 9-1 11H7c-2-2-2-5-1-11 1-7-3-9-4-18z" fill="#b5441f"/><ellipse cx="13" cy="41" rx="19" ry="3.500" fill="#e9f3f2"/></g><g transform="translate(176 184)"><path d="M0 0h26c0 14-6 16-5 26 1 8 2 12-1 14H6c-3-2-2-6-1-14C6 16 0 14 0 0z" fill="#ffffffb0"/><path d="M2 9h22c-1 9-5 11-4 18 1 6 1 9-1 11H7c-2-2-2-5-1-11 1-7-3-9-4-18z" fill="#b5441f"/><ellipse cx="13" cy="41" rx="19" ry="3.500" fill="#e9f3f2"/></g>
+<path d="M330 14c-40 4-66 22-84 54M296 24c-6 24-4 40 6 62M268 42c-20-4-34-2-46 8" fill="none" stroke="#7fc0a0" stroke-width="4" stroke-linecap="round"/><g fill="#5aa583"><path d="M286 26c-14-12-26-10-32-6 8 12 20 14 32 6zM258 54c12 8 14 20 8 30-12-6-14-18-8-30zM300 60c12-2 20 4 24 14-12 4-22-2-24-14z"/></g>${[[246,68],[222,50],[302,88],[284,40],[314,26]].map(([x,y])=>`<g transform="translate(${x} ${y})">${[0,72,144,216,288].map(r=>`<ellipse rx="5" ry="9" cy="-9" fill="#fff" transform="rotate(${r})"/>`).join('')}<circle r="3.500" fill="#ffd36b"/></g>`).join('')}</svg>`;
+
+const crisis=()=>phone(`<h3>${t('سلامتك أولاً','Your safety comes first')}</h3><p class="sub">${t('ما تمرّ به يحتاج إلى مساعدة الآن، لا إلى موعد لاحق. هذه جهات متاحة على مدار الساعة.','What you are going through needs help now, not an appointment later. These lines are open day and night.')}</p>
+<div class="box warm"><div class="row"><b>${t('الطوارئ في أوروبا','Emergency, Europe')}</b><span class="price" dir="ltr">112</span></div></div><div class="box warm"><div class="row"><b>${t('الطوارئ في الإمارات','Emergency, UAE')}</b><span class="price" dir="ltr">999</span></div></div><div class="box"><b>TelefonSeelsorge</b><div class="muted">${t('دعم مجاني في ألمانيا، بالألمانية','Free support in Germany, in German')}</div><b dir="ltr">0800 111 0 111</b></div>`,set(t('تعديل إجابتي','Change my answer'),'risk','no','alt'));
+
+const V={
+apply:()=>phone(S.app=='sent'?`<h3>${t('وصلنا طلبك','We have your application')}</h3><p class="sub">${t('يراجع الفريق الوثائق ويردّ عليك بالبريد.','The team checks your documents and replies by email.')}</p><ol class="tl"><li class="done">${t('أُرسل الطلب','Application sent')}</li><li class="now">${t('مراجعة الشهادة والترخيص','Degree and licence check')}</li><li>${t('نشر الملف','Profile goes live')}</li></ol>`:`<h3>${t('انضمّ كمعالج نفسي','Join as a therapist')}</h3><label class="lab" for="an">${t('الاسم الكامل','Full name')}</label><input class="inp" id="an" value="${nm('lama')}"><span class="lab">${t('التخصصات','Specialties')}</span><div style="margin-top:8px">${tags(T.lama.s)}</div><span class="lab">${t('الوثائق','Documents')}</span><div class="box" style="margin-top:8px"><div class="row"><span>${t('شهادة الماجستير','Master’s degree')}</span><span class="tag">PDF</span></div><div class="row"><span>${t('ترخيص مزاولة المهنة','Practice licence')}</span><span class="tag">PDF</span></div></div><span class="lab">${t('طريقة استلام المستحقات','How you get paid')}</span><div class="box" style="margin-top:8px">${t('حوالة مصرفية شهرية','Monthly transfer')}</div>`,S.app=='sent'?'':set(t('إرسال الطلب','Send application'),'app','sent','cta'),t('للمعالجين','For therapists')),
+approve:()=>adm(2,`<h3>${t('طلب انضمام','Application')}: ${nm('lama')}</h3><div class="two"><div class="box"><div class="doc"><b class="dis">${t('ترخيص مزاولة المهنة','Practice licence')}</b><p class="muted">${t('وثيقة نموذجية','Sample document')}</p><svg viewBox="0 0 120 70" width="120" aria-hidden="true"><path d="M10 14h100M10 26h100M10 38h64" stroke="#c9d8d8" stroke-width="5"/><circle cx="94" cy="50" r="14" fill="#fbdcc3"/><path d="M87 50l5 5 9-10" fill="none" stroke="#b5441f" stroke-width="3"/></svg></div></div><div><div class="pt">${face('lama',72)}<div><b>${nm('lama')}</b><div class="muted">${L(T.lama.r)} · ${t('9 سنوات خبرة','9 years’ experience')}</div></div></div><p style="margin:14px 0">${tags(T.lama.s)}</p><p class="muted">${t('اللغات','Languages')}: ${L(T.lama.l)}</p>${S.app=='ok'?`<div class="box">${t('تمت الموافقة. الملف ظاهر الآن في قائمة المطابقة.','Approved. This therapist can now be matched with patients.')}</div>`:S.app=='no'?`<div class="err">${t('رُفض الطلب، ويصل السبب إلى مقدّم الطلب.','Rejected. The applicant receives the reason.')}</div>`:''}<div class="acts">${set(t('موافقة','Approve'),'app','ok','cta')}${set(t('رفض مع ذكر السبب','Reject with a reason'),'app','no','alt')}</div></div></div>`),
+home:()=>phone(`${window_}<h3 style="font-size:27px;margin-top:20px">${t('تحدّث مع مختصّ نفسي يفهم لغتك','Talk to a psychologist who speaks your language')}</h3><p class="sub">${t('أخبرنا بما تمرّ به، ونختار لك من يناسبك. جلسات سرّية عبر الإنترنت.','Tell us what is going on and we find the right person for you. Confidential sessions, online.')}</p><div class="box row"><span>${t('الجلسة، 50 دقيقة','One session, 50 minutes')}</span><span class="price" style="font-size:22px">${price()}</span></div>`,go(t('ابدأ الآن','Start now'),'who')+`<p class="muted" style="text-align:center">${t('دقيقتان، ومن دون حساب','Two minutes, no account needed')}</p>`),
+who:()=>quiz(1,t('لمن هذه الجلسة؟','Who is this session for?'),'',`<div class="opts">${Object.entries(WHO).map(([k,w])=>set(`<span><b>${t(w[0],w[1])}</b><small>${t(w[2],w[3])}</small></span>`,'who',k)).join('')}</div>`,'needs'),
+needs:()=>quiz(2,t('ما الذي تودّ الحديث عنه؟','What would you like to talk about?'),t('اختر كل ما ينطبق.','Choose all that apply.'),`<div class="chips" style="margin-top:18px">${Object.entries(NEED).map(([k,n])=>tog(L(n),'needs',k)).join('')}</div>`,'safety',S.needs.length?'':'disabled'),
+safety:()=>S.risk=='yes'?crisis():quiz(3,t('هل تراودك الآن أفكار بإيذاء نفسك أو غيرك؟','Are you having thoughts of harming yourself or someone else?'),t('نسأل الجميع هذا السؤال. إجابتك سرّية.','We ask everyone this. Your answer is confidential.'),`<div class="opts">${set(`<b>${t('لا','No')}</b>`,'risk','no')}${set(`<b>${t('نعم، أو لست متأكداً','Yes, or I am not sure')}</b>`,'risk','yes')}</div>`,'preferences'),
+preferences:()=>quiz(4,t('ما الذي يريحك؟','What would feel right?'),'',`<span class="lab">${t('المعالج','Therapist')}</span><div class="chips">${set(t('امرأة','A woman'),'gender','f','chip')}${set(t('رجل','A man'),'gender','m','chip')}${set(t('لا فرق','No preference'),'gender','any','chip')}</div><span class="lab">${t('نوع الجلسة','Session type')}</span><div class="chips">${set(t('فيديو','Video'),'mode','video','chip')}${set(t('صوت فقط','Audio only'),'mode','audio','chip')}</div><span class="lab">${t('الأوقات المناسبة','Good times')}</span><div class="chips">${Object.entries(WHEN).map(([k,w])=>tog(L(w),'when',k)).join('')}</div><span class="lab">${t('أين تقيم؟','Where do you live?')}</span><div class="chips">${set(t('ألمانيا','Germany'),'land','de','chip')}${set(t('الإمارات','UAE'),'land','ae','chip')}</div>`,'contact'),
+contact:()=>phone(`<div class="prog"><i style="width:100%"></i></div><h3>${t('كيف نتواصل معك؟','How do we reach you?')}</h3><label class="lab" for="nm">${t('الاسم أو لقب تختاره','Name or a nickname')}</label><input class="inp" id="nm" data-in="name" value="${pname()}"><label class="lab" for="em">${t('البريد الإلكتروني','Email')}</label><input class="inp" id="em" type="email" dir="ltr" value="rana@example.com"><div class="opts">${['ok1','ok2'].map((k,i)=>`<button class="op sq ${S[k]?'on':''}" aria-pressed="${S[k]}" data-flip="${k}"><span style="font-size:15px">${i?t('أوافق على شروط الخدمة وسياسة الإلغاء.','I accept the terms and the cancellation policy.'):t('أوافق على معالجة إجاباتي الصحية لإيجاد معالج مناسب.','I agree that my health answers are used to find me a therapist.')}</span></button>`).join('')}</div><p class="muted" style="margin-top:14px">${t('يقرأ إجاباتك فريق المطابقة ومعالجك فقط.','Only the matching team and your therapist read your answers.')}</p>`,go(t('إرسال الطلب','Send my request'),'waiting','cta',S.ok1&&S.ok2?'':'disabled'),t('السؤال 5 من 5','Question 5 of 5')),
+waiting:()=>phone(`<h3>${t('شكراً','Thank you')}${t('، ',', ')}${pname()}</h3><p class="sub">${t('نبحث لك عن المعالج المناسب. نراسلك خلال 24 ساعة.','We are finding the right therapist for you. You will hear from us within 24 hours.')}</p><ol class="tl"><li class="done"><span><b>${t('وصل طلبك','Request received')}</b><br><span class="muted">${S.needs.map(n=>L(NEED[n])).join(t('، ',', '))}</span></span></li><li class="now"><span><b>${t('يختار الفريق من يناسبك','Our team is choosing')}</b><br><span class="muted">${t('شخص حقيقي يقرأ إجاباتك','A real person reads your answers')}</span></span></li><li><span><b>${t('تختار المعالج والموعد','You pick a therapist and a time')}</b></span></li><li><span><b>${t('تدفع وتبدأ الجلسة','You pay and meet')}</b><br><span class="muted">${t('لا يُطلب أي دفع الآن','Nothing to pay yet')}</span></span></li></ol><div class="box warm">${t('إن ساءت حالتك قبل ذلك، اتصل بـ','If things get worse before then, call')} <b dir="ltr">${S.land=='de'?112:999}</b>.</div>`),
+matching:()=>adm(0,`<h3>${t('مطابقة','Match')} ${pname()}</h3><div class="two"><div class="box"><span class="tag w">${t('سرّي','Confidential')}</span><p style="margin:8px 0"><b>${t(WHO[S.who][0],WHO[S.who][1])}</b></p><p>${tags(S.needs)}</p>${[[t('المعالج','Therapist'),{f:t('امرأة','A woman'),m:t('رجل','A man'),any:t('لا فرق','No preference')}[S.gender]],[t('الجلسة','Session'),S.mode=='video'?t('فيديو','Video'):t('صوت فقط','Audio only')],[t('الأوقات','Times'),S.when.map(w=>L(WHEN[w])).join(t('، ',', '))||t('أي وقت','Any time')],[t('المدينة','City'),city()],[t('سؤال السلامة','Safety question'),S.risk=='no'?t('لا خطر','No risk'):t('أُحيل للطوارئ','Sent to crisis lines')]].map(r=>`<div class="row" style="margin-top:8px"><span class="muted">${r[0]}</span><span>${r[1]}</span></div>`).join('')}</div><div>${rank().map(k=>{const x=fit(k),on=picks().includes(k);return`<button class="cand ${on?'on':''}" aria-pressed="${on}" data-pick="${k}">${face(k,56)}<span><b>${nm(k)}</b><span class="fit"><i class="${x.need?'':'no'}">${x.m.length?x.m.map(n=>L(NEED[n])).join(t('، ',', ')):t('التخصص','Specialty')}</i><i class="${x.gen?'':'no'}">${t('التفضيل','Preference')}</i><i class="${x.time?'':'no'}">${t('الأوقات','Times')}</i></span></span><span class="tag" style="flex:none">${on?t('مختار','Chosen'):t('اختيار','Choose')}</span></button>`}).join('')}<div class="acts">${go(t(`إرسال إلى المعالجين (${picks().length})`,`Ask ${picks().length} therapist${picks().length==1?'':'s'}`),'request','cta',picks().length?'':'disabled')}</div></div></div>`),
+request:()=>{const k=picks()[0]??'lama';return phone(`<div class="pt">${face(k,52)}<div><b>${nm(k)}</b><div class="muted">${t('دمشق','Damascus')}${t('، ',', ')}${hr(new Date(),DAM)}</div></div></div><h3 style="margin-top:18px">${t('طلب جديد','New request')}</h3><div class="box"><span class="tag w">${t('سرّي','Confidential')}</span><p style="margin:6px 0"><b>${pname()}</b> · ${city()}</p><p>${tags(S.needs)}</p><p class="muted">${t(WHO[S.who][2],WHO[S.who][3])} · ${S.mode=='video'?t('فيديو','Video'):t('صوت فقط','Audio only')}</p></div><span class="lab">${t('مواعيدك المفتوحة، بتوقيت دمشق','Your open times, Damascus time')}</span>${[0,1,2].map(i=>`<div class="row" style="margin-top:8px"><span>${f(slots[i*3],{weekday:'long'},DAM)}</span><span dir="ltr">${slots.slice(i*3,i*3+3).map(s=>hr(s,DAM)).join('  ')}</span></div>`).join('')}${S.req=='yes'?`<div class="box">${t('قبلت الطلب. سيرى المريض ملفك.','You accepted. The patient now sees your profile.')}</div>`:S.req=='no'?`<div class="err">${t('اعتذرت. يعود الطلب إلى الفريق.','You declined. The request goes back to the team.')}</div>`:''}`,set(t('قبول','Accept'),'req','yes','cta')+set(t('اعتذار','Decline'),'req','no','alt'),t('للمعالجين','For therapists'))},
+matches:()=>phone(`<h3>${t('وجدنا من يناسبك','We found people who fit')}</h3><p class="sub">${t('اختر من ترتاح إليه.','Choose whoever feels right.')}</p>${picks().map(k=>{const x=T[k],m=fit(k).m;return`<div class="tcard ${th()==k?'on':''}"><div class="pt">${face(k,76)}<div><b class="dis">${nm(k)}</b><div class="muted">${L(x.r)}</div><div class="muted">${t(`${x.y} ${x.y>10?'سنة':'سنوات'} خبرة`,`${x.y} years’ experience`)}</div></div></div><p style="margin:10px 0">${L(x.b)}</p><p>${tags(m.length?m:x.s)}</p><p class="muted" style="margin-bottom:10px">${L(x.l)}</p><button class="${th()==k?'cta':'alt'}" data-th="${k}">${t('اختيار','Choose')} ${nm(k).split(' ')[0]}</button></div>`}).join('')}`,go(t('اطلب اقتراحات أخرى','Ask for other suggestions'),'waiting','alt')),
+time:()=>phone(`<div class="pt">${face(th(),52)}<div><b>${nm(th())}</b><div class="muted">${t('50 دقيقة','50 minutes')} · ${price()}</div></div></div><h3 style="margin-top:18px">${t('اختر موعداً','Pick a time')}</h3><p class="sub">${t('الأوقات بتوقيت','Times shown for')} ${city()}</p>${[0,1,2].map(i=>`<span class="lab">${day(slots[i*3],mine())}</span><div class="slots">${[0,1,2].map(j=>{const n=i*3+j;return`<button class="chip ${S.slot==n?'on':''}" aria-pressed="${S.slot==n}" data-slot="${n}">${hr(slots[n],mine())}</button>`}).join('')}</div>`).join('')}`,go(t('متابعة','Continue'),'pay')),
+pay:()=>phone(`<h3>${t('راجع حجزك','Check your booking')}</h3><div class="box"><div class="pt">${face(th(),60)}<div><b>${nm(th())}</b><div class="muted">${L(T[th()].r)}</div></div></div></div><div class="box"><div class="row"><span>${day(slot(),mine())}</span><b>${hr(slot(),mine())}</b></div><div class="row"><span>${S.mode=='video'?t('جلسة فيديو','Video session'):t('جلسة صوتية','Audio session')}</span><span>${t('50 دقيقة','50 minutes')}</span></div><div class="row"><b>${t('المجموع','Total')}</b><span class="price">${price()}</span></div></div>${S.fail?`<div class="err">${t('لم تتم عملية الدفع، ولم يُخصم أي مبلغ. موعدك محجوز لك 15 دقيقة.','The payment did not go through and nothing was charged. We hold your time for 15 minutes.')}</div>`:''}<div class="box warm">${t('إلغاء مجاني حتى 24 ساعة قبل الموعد. بعدها لا يُستردّ المبلغ.','Cancel free up to 24 hours before. After that the session is not refunded.')}</div>`,`<button class="cta" data-pop="1">${ic('lock',20)}${S.fail?t('إعادة المحاولة','Try again'):t('الدفع بأمان','Pay securely')}</button>`)+(S.pop?`<div class="pop"><div><h3>${t('هنا تفتح صفحة الدفع من Stripe','Stripe’s payment page opens here')}</h3><p class="muted">${t('بطاقة أو Apple Pay أو Google Pay. لا تصل بيانات البطاقة إلى شور. هذا نموذج فقط، ولا يُطلب أي دفع.','Card, Apple Pay or Google Pay. Shor never sees card details. This is a mockup, so nothing is charged.')}</p><button class="cta" data-pay="ok">${t('تجربة دفع ناجح','Try a successful payment')}</button><button class="alt" data-pay="no">${t('تجربة دفع مرفوض','Try a declined payment')}</button></div></div>`:''),
+booked:()=>phone(`<h3>${t('تم تأكيد جلستك','Your session is booked')}</h3><p class="sub">${t('أرسلنا التفاصيل إلى بريدك، وسنذكّرك قبل الموعد بيوم وبساعة.','We emailed the details and will remind you a day and an hour before.')}</p><div class="box" style="background:#0f5a63;color:#fff"><div class="pt">${face(th(),64)}<div><b class="dis">${nm(th())}</b><div>${day(slot(),mine())}</div><div class="dis" style="font-size:26px">${hr(slot(),mine())}</div></div></div></div><button class="alt" style="margin-top:12px" data-go="booked">${ic('cal',20)}${t('إضافة إلى التقويم','Add to calendar')}</button><span class="lab">${t('قبل أن تبدأ','Before you start')}</span><p class="sub" style="margin-top:4px">${t('اختر مكاناً هادئاً، واستعمل سماعات إن أمكن. لا حاجة لتحضير شيء.','Find a quiet place and use headphones if you can. You do not need to prepare anything.')}</p>`,`<button class="cta" disabled>${t('الانضمام إلى الجلسة','Join session')}</button><p class="muted" style="text-align:center">${t('يُفتح قبل الموعد بعشر دقائق','Opens 10 minutes before')}</p>`),
+session:()=>`<div class="call" style="background:${T[th()].a[3]==1?'#fbdcc3':'#cfe5e3'}">${face(th(),330)}<div class="cap"><b>${nm(th())}</b><br>${S.weak?t('الاتصال ضعيف. ننتقل إلى الصوت فقط.','Weak connection. Switching to audio only.'):'12:40'}</div><div class="me">${S.cam&&!S.weak&&S.mode=='video'?`<svg width="92" height="124" viewBox="16 0 68 92" aria-hidden="true">${face('me',100)}</svg>`:`<span style="padding:8px;text-align:center;align-self:center">${t('الكاميرا مغلقة','Camera off')}</span>`}</div><div class="ctl"><button class="${S.mic?'':'on'}" aria-pressed="${!S.mic}" data-flip="mic">${ic('mic')}${S.mic?t('كتم','Mute'):t('مكتوم','Muted')}</button><button class="${S.cam?'':'on'}" aria-pressed="${!S.cam}" data-flip="cam">${ic('cam')}${t('الكاميرا','Camera')}</button><button class="${S.weak?'on':''}" aria-pressed="${S.weak}" data-flip="weak">${ic('net')}${t('صوت فقط','Audio')}</button><button class="end" data-go="feedback">${ic('end')}${t('إنهاء','Leave')}</button></div></div>`,
+feedback:()=>phone(`<h3>${t(`كيف كانت جلستك مع ${nm(th()).split(' ')[0]}؟`,`How was your session with ${nm(th()).split(' ')[0]}?`)}</h3><div class="stars">${[1,2,3,4,5].map(n=>`<button class="${S.stars>=n?'on':''}" aria-label="${n}" data-set="stars:${n}">${ic('star',28,S.stars>=n?'currentColor':'none')}</button>`).join('')}</div><p class="muted" style="margin-top:10px">${t('يرى الفريق تقييمك، ولا يراه المعالج باسمك.','The team sees your rating. Your therapist does not see your name on it.')}</p><span class="lab">${t('ما الخطوة التالية؟','What next?')}</span><div class="opts" style="margin-top:10px">${set(`<span><b>${t('جلسة أخرى مع المعالج نفسه','Another session, same therapist')}</b><small>${t('تختار الموعد مباشرة','Go straight to picking a time')}</small></span>`,'again','same')}${set(`<span><b>${t('معالج آخر','A different therapist')}</b><small>${t('إعادة المطابقة مجانية','Matching again is free')}</small></span>`,'again','new')}</div>`,S.again=='same'?go(t('اختيار موعد','Pick a time'),'time'):S.again=='new'?go(t('طلب معالج آخر','Ask for someone else'),'waiting'):`<button class="cta" disabled>${t('متابعة','Continue')}</button>`),
+payout:()=>{const e=n=>S.lang=='ar'?`${n.toFixed(2)} يورو`:`€${n.toFixed(2)}`,h=[t('المعالج','Therapist'),t('الجلسات','Sessions'),t('المدفوع من المرضى','Patients paid'),t('حصة شور 25%','Shor keeps 25%'),t('للمعالج','Therapist gets'),t('الحالة','Status')];return adm(3,`<h3>${t('مستحقات هذا الشهر','This month’s payouts')}</h3><table><thead><tr>${h.map(x=>`<th>${x}</th>`).join('')}</tr></thead><tbody>${[['lama',14],['heba',11],['samer',9]].map(([k,n])=>{const c=[`<b>${nm(k)}</b>`,n,e(n*45),e(n*45*.25),`<b>${e(n*45*.75)}</b>`,tog(S.done.includes(k)?t('تم التحويل','Paid'):t('تحديد كمدفوع','Mark as paid'),'done',k)];return`<tr>${c.map((x,i)=>`<td data-l="${h[i]}">${x}</td>`).join('')}</tr>`}).join('')}</tbody></table><p class="muted" style="margin-top:16px">${t('التحويلات تتم خارج شور، ويسجَّل كل تحويل هنا.','Transfers happen outside Shor. Each one is recorded here.')}</p>`)}
+};
+
+const R={p:['Patient','--pat',0],a:['Team','--team',1],t:['Therapist','--ther',2]};
+const F=[
+['Before patients arrive'],
+['apply','t','Therapist applies','A psychologist sends their details, degree and licence.','Documents are stored privately. Only the team can open them.','Which licences and degrees count, and who checks them.'],
+['approve','a','Team checks licence','Someone on your team reads the documents, then approves or rejects.','Only approved therapists appear in the matching list.'],
+['Intake'],
+['home','p','Landing page','The patient sees the promise and the price, and starts without an account.','The price follows the country: EUR in Europe, AED in the UAE.'],
+['who','p','Who is it for','One question per screen, so it never feels like a form.','Answers are kept as the patient goes, so Back loses nothing.'],
+['needs','p','Their concerns','The patient names the problem in everyday words. They never have to know a specialty.','Each choice maps to therapist specialties for the matching step.'],
+['safety','p','Safety question','Everyone is asked once. Try answering yes: booking stops and crisis lines appear.','A yes never reaches payment.','Whether a team member should also call the patient back.'],
+['preferences','p','Preferences','Therapist gender, video or audio, times and country.','The country sets the time zone and the currency for every later screen.'],
+['contact','p','Contact and consent','A nickname is enough. The request can’t be sent until both boxes are ticked.','Consent for health data is recorded separately from the terms, as GDPR expects.'],
+['Matching'],
+['waiting','p','Patient waits','The patient knows what happens next and that nothing has been charged.','An email goes out as soon as therapists are ready.','Whether you can really promise 24 hours, weekends included.'],
+['matching','a','Team picks therapists','A person reads the intake and chooses one to three therapists. The list is sorted by fit with the patient’s answers.','Change an answer in the intake and this list reorders.'],
+['request','t','Therapist accepts','The therapist sees a short summary and says yes or no. Their open times are in Damascus time.','If they decline, the request goes back to the team.','How long a therapist has to reply.'],
+['matches','p','Patient chooses','The patient meets the suggested therapists and picks one, or asks for others.','Only therapists who accepted are shown.'],
+['Booking'],
+['time','p','Pick a time','Open times in the patient’s own time zone.','The slot is held while the patient pays, so nobody else can take it.'],
+['pay','p','Pay','A plain summary with the refund rule, then a hand-off to Stripe. Try both a successful and a declined payment.','Stripe tells Shor when the money arrives. Only then is the booking confirmed.','The refund window. 24 hours is a placeholder.'],
+['booked','p','Session confirmed','Date, therapist and what to expect. The Join button stays closed until 10 minutes before.','The patient’s account is created here. Therapist and patient both get reminders.'],
+['Session and after'],
+['session','p','Video session','Patient and therapist meet. The controls work: mute, camera, audio only.','If the connection drops, the call falls back to audio, which matters for therapists in Syria.'],
+['feedback','p','Feedback, next session','A rating, then the patient books again or asks for a different therapist.','Booking again skips the intake and the matching.'],
+['payout','a','Team pays therapists','Once a month the team transfers each therapist’s share and marks it paid.','Stripe collects from patients only. Transfers to therapists are made separately.','Shor’s share. 25% is a placeholder.']];
+const steps=F.filter(x=>x[1]),idx=()=>steps.findIndex(s=>s[0]==S.step);
+
+function map(){let y=0,pts=[],h='';for(const x of F){if(!x[1]){h+=`<div class="ph">${x[0]}</div>`;y+=34}else{const r=R[x[1]];pts.push([13+r[2]*19,y+18,r[1],x[0]]);h+=`<button class="st" data-go="${x[0]}" ${x[0]==S.step?'aria-current="step"':''}><span>${x[2]}</span><small>${r[0]}</small></button>`;y+=36}}
+let s='';pts.forEach((p,i)=>{const q=pts[i+1];if(q){const m=(p[1]+q[1])/2;s+=`<path d="M${p[0]} ${p[1]}C${p[0]} ${m} ${q[0]} ${m} ${q[0]} ${q[1]}" fill="none" stroke="var(${q[2]})" stroke-width="3" opacity=".75"/>`}});
+pts.forEach(p=>{const on=p[3]==S.step;s+=`<circle cx="${p[0]}" cy="${p[1]}" r="${on?9:6}" fill="var(${p[2]})" stroke="${on?'#0c454d':'none'}" stroke-width="3"/>`});
+$('graph').innerHTML=h+`<svg width="64" height="${y}" aria-hidden="true">${s}</svg>`}
+let last='';
+function draw(){const a=document.activeElement,k=a?.closest?.('#dev,#graph')&&Object.entries(a.dataset)[0],sc=document.querySelector('#dev .scr')?.scrollTop;
+const i=idx(),x=steps[i],r=R[x[1]],nx=steps[i+1],desk=x[1]=='a';
+$('show').className='show '+(desk?'desk':'phone');const d=$('dev');d.dir=S.lang=='ar'?'rtl':'ltr';d.lang=S.lang;d.style.position='relative';d.innerHTML=V[S.step]();
+$('note').innerHTML=`<span class="who" style="background:var(${r[1]})">${r[0]}</span><h2>${x[2]}</h2><p>${x[3]}</p><dl><div><dt>Behind the scenes</dt><dd>${x[4]}</dd></div>${x[5]?`<div class="ask"><dt>For you to decide</dt><dd>${x[5]}</dd></div>`:''}</dl>`;
+map();$('prev').disabled=!i;$('next').hidden=!nx;if(nx)$('next').textContent=`Next: ${nx[2]}`;
+for(const l of['ar','en'])$('l-'+l).setAttribute('aria-pressed',S.lang==l);
+if(last==S.step){const n=document.querySelector('#dev .scr');if(n&&sc)n.scrollTop=sc}
+if(k){const n=[...document.querySelectorAll(`[data-${k[0]}]`)].find(e=>e.dataset[k[0]]==k[1]);n?.focus({preventScroll:true})}
+last=S.step}
+function to(id){S.step=id;S.pop=false;draw();try{history.replaceState(null,'','#'+id)}catch{}if($('stage').getBoundingClientRect().top<-40||innerWidth<=680)$('stage').scrollIntoView({block:'start'})}
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.disabled)return;const d=b.dataset;
+if(b.id=='prev')return to(steps[idx()-1][0]);if(b.id=='next')return to(steps[idx()+1][0]);
+if(d.lang)S.lang=d.lang;else if(d.go){if(d.go!=S.step)return to(d.go);return}
+else if(d.set){const[k,v]=d.set.split(':');S[k]=k=='stars'?+v:v}
+else if(d.tog){const[k,v]=d.tog.split(':');S[k]=S[k].includes(v)?S[k].filter(x=>x!=v):[...S[k],v]}
+else if(d.flip)S[d.flip]=!S[d.flip];
+else if(d.pick){const p=picks();S.picks=p.includes(d.pick)?p.filter(x=>x!=d.pick):p.length<3?[...p,d.pick]:p}
+else if(d.th){S.th=d.th;return to('time')}else if(d.slot)S.slot=+d.slot;
+else if(d.pop)S.pop=true;else if(d.pay){S.pop=false;S.fail=d.pay=='no';if(!S.fail)return to('booked')}else return;
+draw()});
+document.addEventListener('input',e=>{if(e.target.dataset.in)S[e.target.dataset.in]=e.target.value});
+addEventListener('keydown',e=>{if(e.target.closest('input'))return;const i=idx()+(e.key=='ArrowRight'?1:e.key=='ArrowLeft'?-1:0);if(i!=idx()&&steps[i])to(steps[i][0])});
+const hash=()=>{const h=location.hash.slice(1);if(V[h]&&h!=S.step){S.step=h;draw()}};addEventListener('hashchange',hash);
+draw();hash();
+}</script>
